@@ -1,0 +1,286 @@
+﻿<Window x:Class="SpravaZasilek.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SpravaZasilek"
+        mc:Ignorable="d"
+        Title="Správa zásilek"
+        Height="720" Width="1050"
+        MinHeight="720" MinWidth="950"
+        WindowStartupLocation="CenterScreen"
+        Background="#F1F5F9">
+
+    <Window.Resources>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="0,3,0,8"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <Style TargetType="Border" x:Key="Karta">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="15"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="20">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="55"/>
+            <RowDefinition Height="300"/>
+            <RowDefinition Height="15"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Správa zásilek"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   Foreground="#1E293B"/>
+
+        <!-- HORNÍ ČÁST -->
+
+        <Grid Grid.Row="1">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- NOVÁ ZÁSILKA -->
+
+            <Border Style="{StaticResource Karta}">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="45"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Nová zásilka"
+                               FontSize="20"
+                               FontWeight="Bold"/>
+
+                    <Grid Grid.Row="1">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="75"/>
+                            <RowDefinition Height="75"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel>
+
+                            <TextBlock Text="Druh zásilky"/>
+
+                            <ComboBox x:Name="cmbDruhZasilky"
+                                      Height="30"
+                                      Margin="0,3,0,8"
+                                      SelectedIndex="0">
+
+                                <ComboBoxItem Content="Standardní"/>
+                                <ComboBoxItem Content="Expresní"/>
+                                <ComboBoxItem Content="Zahraniční"/>
+
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+
+                            <TextBlock Text="Číslo zásilky"/>
+
+                            <TextBox x:Name="txtCisloZasilky"/>
+
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1">
+
+                            <TextBlock Text="Adresát"/>
+
+                            <TextBox x:Name="txtAdresat"/>
+
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1"
+                                    Grid.Column="2">
+
+                            <TextBlock Text="Hmotnost (kg)"/>
+
+                            <TextBox x:Name="txtHmotnost"/>
+
+                        </StackPanel>
+
+                    </Grid>
+
+                    <Button Grid.Row="2"
+                            x:Name="btnPridat"
+                            Content="Přidat zásilku"/>
+
+                </Grid>
+            </Border>
+
+            <!-- DETAIL ZÁSILKY -->
+
+            <Border Grid.Column="2"
+                    Style="{StaticResource Karta}">
+
+                <Grid>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="35"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="45"/>
+                        <RowDefinition Height="45"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Detail vybrané zásilky"
+                               FontSize="20"
+                               FontWeight="Bold"/>
+
+                    <StackPanel Grid.Row="1">
+
+                        <TextBlock x:Name="txtDetailCislo"
+                                   Text="Číslo zásilky: –"
+                                   Margin="0,5"/>
+
+                        <TextBlock x:Name="txtDetailAdresat"
+                                   Text="Adresát: –"
+                                   Margin="0,5"/>
+
+                        <TextBlock x:Name="txtDetailDruh"
+                                   Text="Druh zásilky: –"
+                                   Margin="0,5"/>
+
+                        <TextBlock x:Name="txtDetailStav"
+                                   Text="Stav doručení: –"
+                                   FontSize="17"
+                                   FontWeight="Bold"
+                                   Foreground="#15803D"
+                                   Margin="0,8"/>
+
+                    </StackPanel>
+
+                    <Button Grid.Row="2"
+                            x:Name="btnPosunoutStav"
+                            Content="Posunout stav doručení"/>
+
+                    <Button Grid.Row="3"
+                            x:Name="btnOdebrat"
+                            Content="Odebrat zásilku"
+                            Background="#DC2626"/>
+
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- PŘEHLED ZÁSILEK -->
+
+        <Border Grid.Row="3"
+                Style="{StaticResource Karta}">
+
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="40"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Grid>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="Přehled zásilek"
+                               FontSize="20"
+                               FontWeight="Bold"/>
+
+                    <CheckBox Grid.Column="1"
+                              x:Name="chkSledovatelne"
+                              Content="Pouze sledovatelné zásilky"
+                              VerticalAlignment="Center"/>
+
+                </Grid>
+
+                <DataGrid Grid.Row="1"
+                          x:Name="dgZasilky"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          SelectionMode="Single"
+                          SelectionUnit="FullRow"
+                          HeadersVisibility="Column">
+
+                    <DataGrid.Columns>
+
+                        <DataGridTextColumn Header="Číslo"
+                                            Width="80"/>
+
+                        <DataGridTextColumn Header="Adresát"
+                                            Width="*"/>
+
+                        <DataGridTextColumn Header="Druh"
+                                            Width="*"/>
+
+                        <DataGridTextColumn Header="Hmotnost (kg)"
+                                            Width="110"/>
+
+                        <DataGridTextColumn Header="Cena (Kč)"
+                                            Width="100"/>
+
+                        <DataGridTextColumn Header="Stav doručení"
+                                            Width="*"/>
+
+                    </DataGrid.Columns>
+
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- SOUHRNNÉ INFORMACE -->
+
+        <Grid Grid.Row="4">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock x:Name="txtPocetZasilek"
+                       Text="Počet zásilek: 0"
+                       FontSize="16"
+                       VerticalAlignment="Center"/>
+
+            <TextBlock Grid.Column="1"
+                       x:Name="txtCelkem"
+                       Text="Celková cena: 0 Kč"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       Foreground="#15803D"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"/>
+
+        </Grid>
+    </Grid>
+</Window>
